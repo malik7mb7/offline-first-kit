@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
 ### Added
 
 - Outbox (`createOutbox`): writes saved first and sent in order per resource, with an idempotency key per write, backoff with jitter and `Retry-After`, leases so several tabs never send the same write at once, and conflicts (409/412) and refusals kept for the user instead of being retried or overwritten.
@@ -23,3 +25,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The complete marker of a cached version stores a digest of the file list; a reused version name is installed again.
 - The status shows "syncing" only while a write is really being sent, and `statusBar` skips unchanged text.
 - A browser check (`scripts/browser-check.mjs`) and a CI job that runs it in headless Chromium.
+- A custom `send()` that returns nothing, or something other than an object, is retried like one that throws ("send returned no result"), and its lease is given back.
+- Example: the "new version is ready" notice is a live region (`role="status"`), and the storage note follows the language button.

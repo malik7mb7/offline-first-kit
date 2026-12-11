@@ -12,9 +12,10 @@ The kit is plain ES modules for the browser. There is no build step and no depen
 
 ## Status
 
-v0.1, not released yet. Read this before you rely on the kit:
+Version 0.1.0, released 2026-12-11 (tag `v0.1.0`). Read this before you rely on the kit:
 
 - **Run in headless Chromium in CI:** the CI job named `browser` (on `ubuntu-latest`, headless Chromium through Playwright 1.65.1, running `node scripts/browser-check.mjs`) passes three checks on every push: the page loads from the cache while offline; an offline sale is queued and the cart is cleared only after it is saved; and with "Update now" the new worker waits, the page reloads and the cart is kept.
+- **Node.js tests in CI:** on Ubuntu and Windows with Node.js 22 and 24. macOS is not tested.
 - **Also tested in Node.js:** the outbox, the status line, the sync logic and the service worker parts, with fake caches and fake workers, plus a run against a real local HTTP server.
 - **Not tested yet:** Firefox, Safari, phones, and Background Sync in a real browser. Safari support for module service workers is not confirmed.
 
@@ -650,9 +651,9 @@ npm test
 The tests use only Node.js and need no network access. They cover the outbox (order, retries, backoff, leases, several tabs, conflicts, limits), the HTTP classification and headers, the status texts and Arabic plurals, the service worker cache with fakes, the manifest script, the example server, the example's rules in `pos.js`, and an end-to-end run of the outbox against the example server. The summary ends with:
 
 ```text
-ℹ tests 146
+ℹ tests 151
 ℹ suites 0
-ℹ pass 146
+ℹ pass 151
 ℹ fail 0
 ```
 
@@ -666,7 +667,7 @@ npx playwright install chromium
 node scripts/browser-check.mjs
 ```
 
-The CI job `browser` runs the same steps. Neither has run yet; see [Status](#status).
+The CI job `browser` runs the same steps on every push; see [Status](#status).
 
 Check this README and the example's manifest too:
 
@@ -687,7 +688,7 @@ Yes. The outbox, the HTTP sender, the status line and the tab helpers do not nee
 
 ### Does it work with my server framework?
 
-Yes, if the server follows the rules in [What your server must do](#what-your-server-must-do). The kit sends plain JSON over HTTP. You can also write your own `send(entry)` function for another transport; it must return an object with an `outcome` of `done`, `retry`, `conflict`, `rejected` or `paused`.
+Yes, if the server follows the rules in [What your server must do](#what-your-server-must-do). The kit sends plain JSON over HTTP. You can also write your own `send(entry)` function for another transport; it must return an object with an `outcome` of `done`, `retry`, `conflict`, `rejected` or `paused`. If it returns nothing (for example a missing `return`), the write is retried like a failed try, with the error "send returned no result".
 
 ### Why does an update wait for the user?
 

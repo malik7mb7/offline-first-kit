@@ -392,3 +392,16 @@ test("a paused write can also be sent again with resolve; its key is kept", asyn
   assert.equal(e.maybeApplied, true, "a redirect may come after the server applied it");
   assert.equal((await outbox.resolve(e.id, { action: "retry" })).key, a.key);
 });
+
+test("a send() that returns nothing is a normal retry, not a stuck lease", async () => {
+  for (const bad of [undefined, null, "ok", 42]) {
+    const { outbox } = setup({ send: async () => bad });
+    await outbox.add({ url: "/api/sales", body: {} });
+    const counts = await outbox.flush();
+    assert.equal(counts.retry, 1, String(bad));
+    const [entry] = await outbox.list();
+    assert.equal(entry.state, "pending");
+    assert.equal(entry.lease, null, "the lease is given back");
+    assert.equal(entry.lastError, "send returned no result");
+  }
+});

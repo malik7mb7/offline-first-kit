@@ -142,6 +142,7 @@ const money = (fils) =>
 let store;
 let dataStore;
 let memoryOnly = false;
+let persistent = null; // the browser's answer to askPersistence(), kept so the note can follow the language
 try {
   [store, dataStore] = await Promise.all([openIdbStore("pos-outbox"), openIdbStore("pos-data")]);
 } catch {
@@ -194,6 +195,7 @@ function renderStatic() {
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = tr(node.dataset.t);
   $("lang").textContent = lang === "ar" ? "English" : "العربية";
   $("lang").setAttribute("lang", lang === "ar" ? "en" : "ar");
+  $("storage").textContent = storageText();
 }
 
 function renderProducts() {
@@ -298,11 +300,12 @@ function removeFromCart(id) {
 }
 
 let asked = false;
+const storageText = () => (!asked || persistent === null ? "" : memoryOnly ? tr("noIdb") : persistent ? tr("persistent") : tr("bestEffort"));
 async function rememberStorage() {
   if (asked) return;
   asked = true;
-  const persistent = await askPersistence();
-  $("storage").textContent = memoryOnly ? tr("noIdb") : persistent ? tr("persistent") : tr("bestEffort");
+  persistent = await askPersistence();
+  renderStatic();
 }
 
 function showError(text) {

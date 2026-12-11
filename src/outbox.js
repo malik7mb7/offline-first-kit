@@ -207,6 +207,8 @@ export function createOutbox({
       } catch (error) {
         result = { outcome: "retry", error: String(error?.message ?? error) };
       }
+      // A custom send() without a return value is retried like one that throws.
+      if (!result || typeof result !== "object") result = { outcome: "retry", error: "send returned no result" };
       if (result && "network" in result) lastNetwork = Boolean(result.network);
       else lastNetwork = false;
       const outcome = await settle(entry, result);
