@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="malik7mb7">
+<meta name="description" content="A small point-of-sale example that keeps working offline (offline-first-kit).">
+<title>نقطة بيع تعمل دون اتصال</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <h1 data-t="title">نقطة بيع تعمل دون اتصال</h1>
+    <button type="button" id="lang" class="ghost">English</button>
+  </div>
+  <div class="wrap"><div id="status" class="status"></div></div>
+</header>
+<main class="wrap">
+  <div id="boot" class="notice">
+    <p>The page has not started. Open it through the example server (npm start) and use a current browser.</p>
+    <p lang="ar" dir="rtl">لم تبدأ الصفحة. افتحها عبر خادم المثال (npm start) واستخدم متصفحاً حديثاً.</p>
+  </div>
+  <div id="update" class="notice" hidden>
+    <span data-t="updateReady">يتوفر إصدار جديد من التطبيق.</span>
+    <button type="button" id="apply" data-t="updateNow">حدّث الآن</button>
+  </div>
+  <section aria-labelledby="h-products">
+    <h2 id="h-products" data-t="products">المنتجات</h2>
+    <p id="products-note" class="muted"></p>
+    <ul id="products" class="grid"></ul>
+  </section>
+  <section aria-labelledby="h-cart">
+    <h2 id="h-cart" data-t="cart">السلة</h2>
+    <ul id="cart" class="list"></ul>
+    <p class="total"><span data-t="total">المجموع</span>: <output id="total"></output></p>
+    <button type="button" id="sell" class="primary" data-t="sell">سجّل البيع</button>
+    <p id="sell-error" class="error" role="alert" hidden></p>
+  </section>
+  <section aria-labelledby="h-outbox">
+    <h2 id="h-outbox" data-t="outbox">بانتظار الإرسال</h2>
+    <ul id="outbox" class="list"></ul>
+  </section>
+  <details class="tools">
+    <summary data-t="tools">أدوات التجربة</summary>
+    <label><input type="checkbox" id="down"> <span data-t="down">اجعل الخادم لا يستجيب</span></label>
+    <button type="button" id="drop" data-t="drop">أضِع ردّ الكتابة التالية</button>
+    <p class="muted" data-t="toolsNote">هذه الأدوات في خادم المثال فقط. لتجربة انقطاع حقيقي، أوقف الخادم أو افصل الشبكة.</p>
+    <p id="storage" class="muted"></p>
+  </details>
+</main>
+<footer class="wrap muted"><span data-t="footer">مثال لـ offline-first-kit. المنتجات والأسعار وهمية.</span></footer>
+</body>
+</html>

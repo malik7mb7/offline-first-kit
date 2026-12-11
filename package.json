@@ -1,0 +1,49 @@
+{
+  "name": "offline-first-kit",
+  "version": "0.1.0",
+  "description": "A small, dependency-free kit for offline-first web apps: a safe outbox for writes, versioned caches, and clear online/offline status in Arabic and English.",
+  "keywords": [
+    "offline-first",
+    "outbox",
+    "service-worker",
+    "indexeddb",
+    "idempotency-key",
+    "pwa",
+    "sync",
+    "conflict",
+    "arabic",
+    "rtl"
+  ],
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/offline-first-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/offline-first-kit.git"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./sw": "./src/sw-cache.js",
+    "./outbox": "./src/outbox.js",
+    "./status": "./src/status.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "offline-first-manifest": "scripts/build-manifest.mjs"
+  },
+  "files": [
+    "src/*.js",
+    "scripts/build-manifest.mjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node example/server.mjs",
+    "test": "node --test",
+    "manifest": "node scripts/build-manifest.mjs example/offline.config.json",
+    "readme:check": "node scripts/readme-check.mjs README.md"
+  }
+}

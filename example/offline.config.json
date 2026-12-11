@@ -1,0 +1,25 @@
+{
+  "worker": "sw.js",
+  "version": "auto",
+  "shell": "/index.html",
+  "networkOnly": [
+    "/api/"
+  ],
+  "files": {
+    "/index.html": "index.html",
+    "/app.js": "app.js",
+    "/pos.js": "pos.js",
+    "/styles.css": "styles.css",
+    "/src/index.js": "../src/index.js",
+    "/src/outbox.js": "../src/outbox.js",
+    "/src/memory-store.js": "../src/memory-store.js",
+    "/src/idb-store.js": "../src/idb-store.js",
+    "/src/http.js": "../src/http.js",
+    "/src/tabs.js": "../src/tabs.js",
+    "/src/sync.js": "../src/sync.js",
+    "/src/status.js": "../src/status.js",
+    "/src/status-bar.js": "../src/status-bar.js",
+    "/src/i18n.js": "../src/i18n.js",
+    "/src/sw-client.js": "../src/sw-client.js"
+  }
+}
