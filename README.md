@@ -14,9 +14,9 @@ The kit is plain ES modules for the browser. There is no build step and no depen
 
 v0.1, not released yet. Read this before you rely on the kit:
 
-- **Not yet run in a real browser:** the service worker parts. These are `sw-cache.js`, `sw-client.js`, the example's offline load and its "Update now" button. They are tested in Node.js with fake caches and fake workers only.
-- **Tried in a browser:** the outbox, the status line and the sync logic, on `localhost`, but without a service worker. They are also tested in Node.js, including a run against a real local HTTP server.
-- **Set up, not run yet:** a CI job named `browser` (on `ubuntu-latest`, headless Chromium through Playwright 1.65.1, running `node scripts/browser-check.mjs`). It is meant to check the offline load, the outbox replay and "Update now", but it has not run yet.
+- **Run in headless Chromium in CI:** the CI job named `browser` (on `ubuntu-latest`, headless Chromium through Playwright 1.65.1, running `node scripts/browser-check.mjs`) passes three checks on every push: the page loads from the cache while offline; an offline sale is queued and the cart is cleared only after it is saved; and with "Update now" the new worker waits, the page reloads and the cart is kept.
+- **Also tested in Node.js:** the outbox, the status line, the sync logic and the service worker parts, with fake caches and fake workers, plus a run against a real local HTTP server.
+- **Not tested yet:** Firefox, Safari, phones, and Background Sync in a real browser. Safari support for module service workers is not confirmed.
 
 ## Requirements
 
@@ -597,7 +597,7 @@ For this reason the status line counts the waiting writes and warns when the old
 - Queued data is stored as plain JSON in IndexedDB. It is not encrypted.
 - Conflicts are not merged automatically. The user decides with `resolve()`.
 - The service worker serves only the files in the manifest, and only from a complete cache of its own version.
-- The service worker parts have been tested with fakes in Node.js only, not yet in a real browser. See [Status](#status).
+- The service worker parts run in headless Chromium in CI only; Firefox, Safari and phones are not tested yet. See [Status](#status).
 
 ### Not in v0.1
 
